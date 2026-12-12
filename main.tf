@@ -9,11 +9,11 @@ module "host_group" {
 
   location                    = var.location
   resource_group_name         = var.resource_group_name
-  tags                        = coalesce(each.value.tags, var.tags)
+  tags                        = local.host_groups_tags[each.key]
   enable_telemetry            = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   zone                        = each.value.zone
   automatic_placement_enabled = each.value.automatic_placement_enabled
   dedicated_hosts             = each.value.dedicated_hosts
-  dedicated_host_group_name   = each.value.dedicated_host_group_name
+  dedicated_host_group_name   = local.host_groups_names[each.key]
   platform_fault_domain_count = each.value.platform_fault_domain_count
 }
